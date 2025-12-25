@@ -1,0 +1,125 @@
+/* --- Configuración General --- */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    /* Fondo de noche intensa */
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    font-family: 'Dancing Script', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Contenedor Principal (La Tarjeta) --- */
+.card-wrapper {
+    position: relative;
+    z-index: 10;
+    padding: 45px;
+    background: rgba(10, 15, 30, 0.85); /* Fondo oscuro para contraste */
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(255, 0, 50, 0.3), inset 0 0 20px rgba(255, 215, 0, 0.2);
+    border: 3px solid rgba(255, 215, 0, 0.3);
+}
+
+.card-container {
+    text-align: center;
+    position: relative;
+}
+
+/* --- Estilos del Texto Mejorados --- */
+.message-line {
+    font-size: 2.3rem;
+    margin: 15px 0;
+    font-weight: 700;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1.5s ease-out;
+    color: #f0f8ff; 
+    text-shadow: 
+        2px 2px 4px rgba(0, 0, 0, 0.8), 
+        0 0 15px rgba(240, 248, 255, 0.8);
+}
+
+/* Estilo específico para la última línea antes del nombre */
+#line4 {
+     color: #ffeeba;
+     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 15px #ffd700;
+}
+
+.line-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.highlight-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4.2rem;
+    display: block;
+    margin-top: 20px;
+    color: #d40000; 
+    text-shadow: 
+        3px 3px 6px rgba(0,0,0,0.5), 
+        0 0 25px #ffcc00, 
+        0 0 5px #ffffff;
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* --- Decoraciones del Marco (Emojis) --- */
+.deco-icon {
+    position: absolute;
+    font-size: 3rem;
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+    animation: pulse-deco 2.5s infinite ease-in-out;
+    z-index: 12;
+}
+
+.tree-tl { top: -35px; left: -35px; animation-delay: 0s; }
+.candy-tr { top: -35px; right: -35px; transform: rotate(20deg); animation-delay: 0.5s; }
+.tree-br { bottom: -35px; right: -35px; animation-delay: 1s;}
+.candy-bl { bottom: -35px; left: -35px; transform: rotate(-20deg); animation-delay: 1.5s;}
+
+@keyframes pulse-deco {
+    0%, 100% { transform: scale(1) rotate(var(--rotation, 0deg)); }
+    50% { transform: scale(1.15) rotate(var(--rotation, 0deg)); }
+}
+
+/* --- Efecto de Nieve --- */
+.snowflake {
+    position: absolute;
+    top: -10px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.9;
+    pointer-events: none;
+    animation: fall linear infinite;
+    box-shadow: 0 0 5px #fff;
+}
+
+@keyframes fall {
+    to { transform: translateY(105vh) rotate(360deg); }
+}
+
+/* --- Efecto de Corazones y Estrellas --- */
+.floating-item {
+    position: absolute;
+    bottom: -20px;
+    pointer-events: none;
+    animation: floatUp linear infinite;
+    font-family: Arial, sans-serif;
+}
+
+.heart-item { color: #ff3333; text-shadow: 0 0 10px rgba(255, 50, 50, 0.8); }
+.star-item { color: #ffd700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.8); }
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(0.5); opacity: 0; }
+    20% { opacity: 0.9; }
+    100% { transform: translateY(-105vh) scale(1.2) rotate(45deg); opacity: 0; }
+}
